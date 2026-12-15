@@ -8,7 +8,11 @@
   src: url('../node_modules/@fontsource/caveat/files/caveat-latin-500-normal.woff2');
   font-weight: 500;
 }
+:root {
+  --aic-font: Manrope, system-ui, sans-serif;
+}
 body {
+  font-family: var(--aic-font);
   margin: 0;
 }
 .studio {

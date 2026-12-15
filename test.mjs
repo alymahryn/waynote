@@ -92,8 +92,17 @@ try {
       ),
     );
   }
+  await page.setViewportSize({width:854,height:854});
   await click('Connect your AI');
   await page.getByText('How it works', { exact: true }).first().waitFor();
+  for (const label of [/^Use your ChatGPT/, /^Add AI Wallet/, /^Add to Chrome$/, /^How it works$/]) {
+    const target = page.getByText(label).first();
+    assert.match(await target.evaluate(el => getComputedStyle(el).fontFamily), /^Manrope/);
+  }
+  if (process.env.CAPTURE) {
+    await page.waitForTimeout(350);
+    await page.screenshot({path:'../modal.png'});
+  }
   await page.addInitScript(() => {
     window.aiwallet = {
       isAIWallet: true,
