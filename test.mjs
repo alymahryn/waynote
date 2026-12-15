@@ -32,11 +32,23 @@ try {
   if (process.env.CAPTURE)
     await page.screenshot({ path: '../waynote.png', fullPage: true });
   for (const name of ['Dunes', 'Alpine', 'Coast']) await click(name);
+  await click('Zoom out');
+  await click('Reset zoom');
+  await click('Preview');
+  await click('Close preview ×');
   const dl = page.waitForEvent('download');
-  await click('Download PNG ↓');
-  assert.equal((await dl).suggestedFilename(), 'Waynote-Coast.png');
+  await click('Download PNG');
+  const file = await dl;
+  const png = readFileSync(await file.path());
+  assert.equal(png.readUInt32BE(16), 1280);
+  assert.equal(png.readUInt32BE(20), 960);
+  if (process.env.CAPTURE) await file.saveAs('../card.png');
+  assert.equal(file.suggestedFilename(), 'Waynote-Coast.png');
   for (const width of [820, 390, 320]) {
     await page.setViewportSize({ width, height: 850 });
+    await page.waitForTimeout(200);
+    if (width === 390 && process.env.CAPTURE)
+      await page.screenshot({ path: '../waymobile.png', fullPage: true });
     assert(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

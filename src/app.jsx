@@ -29,6 +29,8 @@ function Studio() {
     [busy, loading] = useState(false),
     [error, report] = useState(''),
     [undo, save] = useState('');
+  const [zoom, setZoom] = useState(100);
+  const preview = useRef();
   const ref = useRef(),
     controller = useRef();
   useLayoutEffect(
@@ -99,45 +101,128 @@ function Studio() {
     <div className="studio">
       <header>
         <strong>
-          <svg
-            viewBox="0 0 40 28"
-            width="39"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            aria-hidden="true"
-          >
-            {[5, 13, 21].map((y) => (
-              <path key={y} d={'M1 ' + y + ' c13 -12 23 12 38 0'} />
-            ))}
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect
+              x="1"
+              y="5"
+              width="25"
+              height="23"
+              rx="5"
+              fill="#ff602e"
+              transform="rotate(-14 13 16)"
+            />
+            <g transform="rotate(9 19 18)">
+              <rect
+                x="6"
+                y="7"
+                width="27"
+                height="22"
+                rx="5"
+                fill="#ff602e"
+                stroke="white"
+                strokeWidth="2"
+              />
+              <path
+                d="M9 12l9 7q2 1 4-1l8-6"
+                fill="none"
+                stroke="white"
+                strokeWidth="2"
+              />
+            </g>
           </svg>
           Waynote
         </strong>
-        <button className="export" onClick={download}>
-          Download PNG ↓
-        </button>
+        <nav>
+          <button
+            className="view"
+            onClick={() => {
+              preview.current.querySelector('img').src =
+                ref.current.toDataURL();
+              preview.current.showModal();
+            }}
+          >
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+            >
+              <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            Preview
+          </button>
+          <button className="export" onClick={download}>
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4" />
+            </svg>
+            Download PNG
+          </button>
+        </nav>
       </header>
+      <dialog
+        ref={preview}
+        aria-label="Postcard preview"
+        onClick={() => preview.current.close()}
+      >
+        <button autoFocus>Close preview ×</button>
+        <img alt="Your postcard" />
+      </dialog>
       <main>
         <section>
-          <div className="meta">
-            <span>Postcard preview</span>
-            <span>1280 × 960 px</span>
+          <div className="stage">
+            <div className="paper" style={{ '--zoom': zoom / 100 }}>
+              <canvas
+                ref={ref}
+                width="1280"
+                height="960"
+                aria-label={
+                  scenes[scene] +
+                  ' postcard. ' +
+                  place +
+                  '. ' +
+                  message +
+                  ' ' +
+                  signature
+                }
+                role="img"
+              />
+            </div>
           </div>
-          <canvas
-            ref={ref}
-            width="1280"
-            height="960"
-            aria-label={
-              scenes[scene] +
-              ' postcard. ' +
-              place +
-              '. ' +
-              message +
-              ' ' +
-              signature
-            }
-            role="img"
-          />
+          <div className="zoom">
+            <button
+              aria-label="Zoom out"
+              disabled={zoom <= 60}
+              onClick={() => setZoom(zoom - 10)}
+            >
+              −
+            </button>
+            <button aria-label="Reset zoom" onClick={() => setZoom(100)}>
+              {zoom}%
+            </button>
+            <button
+              aria-label="Zoom in"
+              disabled={zoom >= 150}
+              onClick={() => setZoom(zoom + 10)}
+            >
+              +
+            </button>
+          </div>
+        </section>
+        <aside>
+          <h1>Edit postcard</h1>
+          <h2>Artwork</h2>{' '}
           <div className="scenes">
             {scenes.map((name, i) => (
               <button
@@ -150,9 +235,6 @@ function Studio() {
               </button>
             ))}
           </div>
-        </section>
-        <aside>
-          <h1>Write home.</h1>
           <label>
             Place
             <input
@@ -220,8 +302,8 @@ function Studio() {
               </button>
             </div>
             <p>
-              Only the message and writing instructions go to your connected AI
-              when you choose Rewrite.
+              Rewrite sends your message and instructions to your AI. Your place
+              and sign-off stay here.
             </p>
             {online && (
               <button
@@ -262,17 +344,25 @@ function Studio() {
               )}
             </div>
           </div>
+          <footer>
+            Waynote by Mahryn{' '}
+            <a href="https://github.com/alymahryn/waynote">
+              Source on GitHub ↗
+            </a>
+          </footer>
         </aside>
       </main>
-      <footer>
-        Waynote by Mahryn{' '}
-        <a href="https://github.com/alymahryn/waynote">Source on GitHub ↗</a>
-      </footer>
     </div>
   );
 }
-createRoot(document.getElementById('root')).render(
-  <AiConnectProvider client={client}>
-    <Studio />
-  </AiConnectProvider>,
+Promise.allSettled(
+  ['800 60px Manrope', '500 40px Caveat', '500 36px Manrope'].map((font) =>
+    document.fonts.load(font),
+  ),
+).then(() =>
+  createRoot(document.getElementById('root')).render(
+    <AiConnectProvider client={client}>
+      <Studio />
+    </AiConnectProvider>,
+  ),
 );

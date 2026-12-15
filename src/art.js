@@ -106,23 +106,35 @@ export function landscape(c, style) {
   c.putImageData(pixels, 0, 0);
 }
 export function draw(c, art, place, message, signature) {
-  c.fillStyle = '#fff9e9';
+  c.fillStyle = '#ffffff';
   c.fillRect(0, 0, 1280, 960);
-  c.drawImage(art, 40, 40);
+  c.drawImage(art, 0, 0, 1280, 587);
   function line(value, x, y, max) {
     c.fillText(value, x, y, max);
   }
-  c.fillStyle = '#1c3734';
-  c.font = 'italic 63px Georgia, serif';
-  line(place, 54, 680, 910);
-  c.font = 'bold 20px monospace';
-  line('AIR MAIL', 1070, 659, 160);
-  c.fillStyle = '#c64326';
-  for (let i = 0; i < 7; i++) c.fillRect(1068 + i * 24, 674, 15, 6);
+  c.fillStyle = '#15181c';
+  c.font = '800 59px Manrope';
+  c.letterSpacing = '-2px';
+  line(place, 54, 677, 970);
+  c.letterSpacing = '0px';
+  c.save();
+  c.translate(1146, 652);
+  c.scale(0.84, 0.84);
+  c.rotate(-0.2);
+  c.strokeStyle = '#fa5925';
+  c.lineWidth = 4;
+  c.beginPath();
+  c.arc(0, 0, 53, 0, Math.PI * 2);
+  c.stroke();
+  c.fillStyle = c.strokeStyle;
+  c.fill(new Path2D('M-34 -3L33 -24 6 31 -3 8 18 -12 -10 4Z'));
+  for (let i = 0; i < 3; i++)
+    c.stroke(new Path2D('M44 ' + (i * 13 - 8) + 'q24 -10 52 0t60 0'));
+  c.restore();
   let lines = [],
-    size = 39;
+    size = 37;
   do {
-    c.font = --size + 'px Georgia, serif';
+    c.font = '500 ' + --size + 'px Manrope';
     lines = [];
     for (const block of message.split('\n')) {
       let row = '';
@@ -135,9 +147,9 @@ export function draw(c, art, place, message, signature) {
       }
       lines.push(row.trim());
     }
-  } while (lines.length * size * 1.26 > 175 && size > 20);
-  c.fillStyle = '#283533';
-  lines.forEach((s, i) => line(s, 56, 747 + i * size * 1.26, 1150));
-  c.font = 'italic 34px Georgia, serif';
-  line(signature, 56, 897, 1120);
+  } while (lines.length * size * 1.26 > 157 && size > 20);
+  c.fillStyle = '#37393d';
+  lines.forEach((s, i) => line(s, 56, 750 + i * size * 1.26, 1150));
+  c.font = '500 49px Caveat';
+  line(signature, 56, 910, 1120);
 }
