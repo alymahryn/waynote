@@ -40,7 +40,14 @@ try {
     .getByRole('button', { name: 'Connect your AI' })
     .boundingBox();
   const select = await page.locator('select').boundingBox();
-  assert(connect.width < select.width && Math.abs(connect.y - select.y) < 3);
+  assert.equal(connect.width, 140);
+  assert.equal(connect.height, select.height);
+  assert.equal(connect.y, select.y);
+  const style = page.getByLabel('Writing style');
+  for (const tone of ['Poetic', 'Conversational']) {
+    await style.selectOption(tone);
+    if (process.env.CAPTURE) await page.locator('.ai > .actions').screenshot({ path: '../'+tone+'.png' });
+  }
   if (process.env.CAPTURE) await page.screenshot({ path: '../square.png' });
   await card.click();
   await page.waitForTimeout(210);

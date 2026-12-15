@@ -337,11 +337,22 @@ body {
 }
 .studio .ai > .actions > button {
   flex: 0 0 auto;
-  padding-inline: 13px;
-  min-width: 104px;
+  padding-inline: 16px;
+  min-width: 140px;
+  height: 42px;
 }
 .studio .ai select {
-  padding-inline: 10px;
+  appearance: none;
+  min-width: 0;
+  height: 42px;
+  padding-inline: 11px 30px;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23373a40' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center / 16px;
+}
+@media (forced-colors: active) {
+  .studio .ai select {
+    appearance: auto;
+    background-image: none;
+  }
 }
 .studio canvas {
   cursor: pointer;
@@ -358,9 +369,11 @@ body {
 }
 @media (max-width: 350px) {
   .studio .ai > .actions > button {
-    padding-inline: 9px;
+    min-width: 134px;
+    padding-inline: 11px;
   }
   .studio .ai select {
-    padding-inline: 5px;
+    padding-inline: 8px 26px;
+    background-position: right 7px center;
   }
 }
