@@ -1,0 +1,222 @@
+body {
+  margin: 0;
+  background: #f3f0e8;
+}
+.studio {
+  font:
+    16px/1.45 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  color: #193732;
+  max-width: 1260px;
+  padding: 0 5%;
+  margin: auto;
+}
+.studio * {
+  box-sizing: border-box;
+}
+.studio :is(header, footer, .meta, .actions, .scenes, strong) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.studio header {
+  padding: 22px 0;
+  border-bottom: 1px solid #c9cabe;
+}
+.studio strong {
+  font: bold 33px Georgia;
+  letter-spacing: -1.7px;
+}
+.studio svg {
+  color: #c44322;
+}
+.studio button,
+.studio select {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.studio .export,
+.studio .actions button:last-child {
+  background: #173c34;
+  color: white;
+  border-radius: 6px;
+  padding: 13px 20px;
+}
+.studio button:hover {
+  opacity: 0.8;
+}
+.studio button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.studio main {
+  display: grid;
+  grid-template-columns: 1.67fr 1fr;
+  gap: 7%;
+  margin: 52px 0 60px;
+}
+.studio section,
+.studio aside {
+  min-width: 0;
+}
+.studio .meta {
+  font:
+    12px Menlo,
+    monospace;
+  color: #56605b;
+  margin-bottom: 19px;
+}
+.studio canvas {
+  display: block;
+  width: 100%;
+  box-shadow:
+    0 1px 2px #33220c28,
+    0 14px 32px -12px #58402946;
+}
+.studio .scenes {
+  justify-content: center;
+  gap: 20px;
+  margin: 34px 0;
+}
+.studio .scenes button {
+  font-weight: 400;
+  display: grid;
+  gap: 9px;
+  justify-items: center;
+}
+.studio img {
+  width: clamp(78px, 9vw, 115px);
+  aspect-ratio: 2;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.studio [aria-pressed='true'] img {
+  outline: 2px solid #173c34;
+  outline-offset: 4px;
+}
+.studio h1 {
+  font: normal clamp(40px, 4vw, 60px)/1 Georgia;
+  letter-spacing: -0.05em;
+  margin: 0 0 26px;
+}
+.studio label,
+.studio b {
+  font-weight: 600;
+  font-size: 14px;
+  display: block;
+  margin-top: 15px;
+}
+.studio small {
+  float: right;
+  font-weight: 400;
+  color: #64665e;
+  font-size: 13px;
+}
+.studio :is(input, textarea, select) {
+  background: #fffdf7;
+  border: 1px solid #c6c9bc;
+  border-radius: 6px;
+  color: #223733;
+  font:
+    normal 16px/1.45 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  display: block;
+  padding: 11px 13px;
+  width: 100%;
+  margin-top: 6px;
+}
+.studio textarea {
+  resize: vertical;
+  min-height: 122px;
+}
+.studio .ai {
+  border-top: 1px solid #c9cabe;
+  margin-top: 24px;
+  padding-top: 4px;
+}
+.studio .actions {
+  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.studio select {
+  width: auto;
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  padding: 11px 7px;
+}
+.studio .actions button {
+  flex: auto;
+}
+.studio p,
+.studio footer {
+  font-size: 13px;
+  color: #535f59;
+}
+.studio .result {
+  padding: 16px;
+  background: #fffdf7;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.studio .link,
+.studio a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.studio footer {
+  border-top: 1px solid #c9cabe;
+  padding: 22px 0;
+}
+@media (max-width: 950px) {
+  .studio main {
+    gap: 4%;
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .studio section {
+    align-self: start;
+    position: sticky;
+    top: 20px;
+  }
+}
+@media (max-width: 750px) {
+  .studio main {
+    display: block;
+    margin: 24px 0;
+  }
+  .studio section {
+    position: static;
+  }
+  .studio strong {
+    font-size: 25px;
+    gap: 6px;
+  }
+  .studio svg {
+    width: 27px;
+  }
+  .studio .export {
+    padding: 11px;
+    font-size: 13px;
+  }
+  .studio .scenes {
+    margin: 24px 0 32px;
+    gap: 15px;
+  }
+  .studio header {
+    padding: 16px 0;
+  }
+  .studio .meta {
+    margin-bottom: 12px;
+  }
+}
