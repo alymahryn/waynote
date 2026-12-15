@@ -32,6 +32,36 @@ try {
   if (process.env.CAPTURE)
     await page.screenshot({ path: '../waynote.png', fullPage: true });
   for (const name of ['Dunes', 'Alpine', 'Coast']) await click(name);
+  await page.setViewportSize({ width: 854, height: 854 });
+  await page.waitForTimeout(400);
+  const card = page.locator('canvas');
+  const original = await card.boundingBox();
+  const connect = await page
+    .getByRole('button', { name: 'Connect your AI' })
+    .boundingBox();
+  const select = await page.locator('select').boundingBox();
+  assert(connect.width < select.width && Math.abs(connect.y - select.y) < 3);
+  if (process.env.CAPTURE) await page.screenshot({ path: '../square.png' });
+  await card.click();
+  await page.waitForTimeout(210);
+  assert((await card.boundingBox()).y < original.y - 6);
+  await page.waitForTimeout(430);
+  assert.equal((await card.boundingBox()).y, original.y);
+  await click('Zoom in');
+  await page.waitForTimeout(85);
+  const halfway = await card.boundingBox();
+  assert(
+    halfway.width > original.width && halfway.width < original.width * 1.1,
+  );
+  for (let i = 0; i < 4; i++) await click('Zoom in');
+  await page.waitForTimeout(400);
+  const large = await card.boundingBox();
+  assert(
+    Math.abs(large.x + large.width / 2 - original.x - original.width / 2) < 2,
+  );
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await card.press('Enter');
+  assert.equal(await card.evaluate((el) => el.getAnimations().length), 0);
   await click('Zoom out');
   await click('Reset zoom');
   await click('Preview');

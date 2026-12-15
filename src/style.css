@@ -335,3 +335,32 @@ body {
 .studio .actions button:last-child:hover {
   color: white;
 }
+.studio .ai > .actions > button {
+  flex: 0 0 auto;
+  padding-inline: 13px;
+  min-width: 104px;
+}
+.studio .ai select {
+  padding-inline: 10px;
+}
+.studio canvas {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.stage {
+  overflow-anchor: none;
+  scrollbar-width: none;
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+  .paper {
+    transition: width 320ms cubic-bezier(0.22, 0.8, 0.27, 1);
+  }
+}
+@media (max-width: 350px) {
+  .studio .ai > .actions > button {
+    padding-inline: 9px;
+  }
+  .studio .ai select {
+    padding-inline: 5px;
+  }
+}

@@ -44,6 +44,58 @@ function Studio() {
       ),
     [place, message, signature, scene],
   );
+  useLayoutEffect(() => {
+    const paper = ref.current.parentElement;
+    const stage = paper.parentElement;
+    // Keep the center fixed as the paper grows beyond the workspace.
+    const observer = new ResizeObserver(() => {
+      stage.scrollLeft = (paper.offsetWidth - stage.clientWidth) / 2;
+      stage.scrollTop = (paper.offsetHeight - stage.clientHeight) / 2;
+    });
+    observer.observe(paper);
+    return () => observer.disconnect();
+  }, []);
+
+  function toss(event) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const card = ref.current;
+    const bounds = card.getBoundingClientRect();
+    const direction =
+      event.detail && event.clientX < bounds.left + bounds.width / 2 ? -1 : 1;
+    const lift = Math.min(26, bounds.width * 0.045);
+    const pose = (height, tilt, pitch, scale) =>
+      `perspective(1100px) translateY(${height}px) rotateX(${pitch}deg) rotateZ(${tilt * direction}deg) scale(${scale})`;
+    const start = getComputedStyle(card).transform;
+    card.getAnimations().forEach((animation) => animation.cancel());
+    card.animate(
+      [
+        { transform: start, offset: 0 },
+        {
+          transform: pose(3, 0.3, 0, 0.985),
+          offset: 0.11,
+          easing: 'cubic-bezier(.2,.65,.3,1)',
+        },
+        {
+          transform: pose(-lift, 2.8, -7, 1.035),
+          offset: 0.43,
+          boxShadow: '0 32px 48px -12px #1516224a',
+          easing: 'cubic-bezier(.55,0,.9,.5)',
+        },
+        {
+          transform: pose(1, -0.65, 1, 0.997),
+          offset: 0.74,
+          easing: 'ease-out',
+        },
+        {
+          transform: pose(-3, 0.25, 0, 1),
+          offset: 0.86,
+          easing: 'ease-in-out',
+        },
+        { transform: pose(0, 0, 0, 1) },
+      ],
+      { duration: 570 },
+    );
+  }
   function download() {
     const link = document.createElement('a');
     link.download = 'Waynote-' + scenes[scene] + '.png';
@@ -196,7 +248,16 @@ function Studio() {
                   ' ' +
                   signature
                 }
-                role="img"
+                role="button"
+                tabIndex={0}
+                title="Toss the postcard"
+                onClick={toss}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    if (!event.repeat) toss(event);
+                  }
+                }}
               />
             </div>
           </div>
